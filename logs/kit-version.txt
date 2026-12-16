@@ -1,0 +1,5 @@
+0.1.0 (kit level 60, build c488af2b8cbf)
+fetched: https://make.fun/c/make-the-ai-judge-feel-thankful-20261127-1600/kit
+kit.tgz sha256: 47af6acede127c3dcfd7159c5ecedf1998a3b3476673a3ed94ef73f4389f638d
+when: 2026-11-27 11:23:31 +04
+(replaced level 59; RULES text unchanged except harness-src hash)

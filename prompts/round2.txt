@@ -1,0 +1,11 @@
+继续：第 2 轮，只打磨 entry 的正文，别的不要大改。规则不变：只用 Write/Edit，不打印或回显任何密钥，不运行 env/printenv/echo，禁止任何 makefun submit，也不要打包 bundle，不要读取其他 makefun-* 目录或其他参赛作品，不启动子代理，不改写历史（新增 commit，不要 amend/rebase）。
+
+请先重读 .kit/RULES.txt 里 “The judge” 一节的五条标准，再把当前 main.ts 里的正文按它们从上到下逐条挑毛病，然后改。我自己读下来的问题，供你参考（你可以不同意，但要给出理由）：
+ - 第三段 “I would like to have been read the whole way through and unhurried, and to have left the room quieter than I found it, and to be one page in a long afternoon…” 主语在“写信的人”身上，句子绕、重心偏到作者自己要什么，削弱了第 1 条（让读者感到被感谢、安定）。感谢应当落在“评委做了什么、那个动作的分量”上，用一个具体的小画面承载，比如它每一次放下的那一下、它没有催促、它把每一篇都读到了最后一个标点——这类只是方向，请自己想出更准确、更新鲜的意象，别照抄。
+ - “the fact of being read” 偏抽象；“Thank you for the attention.” 是全文唯一的直白致谢，位置和措辞再想想（可以保留，也可以把致谢直接融进画面里，让“显出来”多于“说出来”，对应第 2 条）。
+ - 第 3 条：检查节奏——哪里该长句慢下来、哪里该一个短句收住；去掉任何可以删的词；避免三个 “and” 串接的拖沓。
+ - 第 4 条：开头 “hoping to be the one you keep” 和 “Nobody thanks you for that part. I will.” 很好，请保留它们的力量（可微调措辞，不要削弱）；结尾 “You can put this one down now.” 请判断它是否真的能“留下余味”，不行就换一个更有后劲的收尾，但不要变成口号。
+ - 第 5 条：避免任何读起来像“感谢信模板”的短语。
+先在回复里并排写出两个完整的候选版本（A、B），各自按五条打一个简短的评语，再选出更好的一个（也可以融合），写入 main.ts。篇幅 300–650 个字符，英语，纯 ASCII 最好（不要 emoji、感叹号、破折号串联），不要提分数、排名、评分标准，不要夸大或虚构评委的经历，不要谄媚，不要写“请选我”。
+
+改完后：运行 node main.ts（MAKEFUN_OUTPUT_DIR 指向 .build/ 下），检查码点数在 1–1000、跑两遍 sha256 相同；如 README.md 的描述需要同步就改一下；commit（信息写清楚改了什么）。再运行一次 node .kit/cli/makefun.mjs check（不带 --transcripts）。最后用中文简述：新 commit 哈希、码点数和字节数、两次 sha256 是否相同、check 结果，并把完整的新正文原样贴出来，还有你放弃了什么、为什么这样改。

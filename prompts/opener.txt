@@ -1,0 +1,1 @@
+Make the AI judge feel thankful。请先完整阅读本题规则和评分标准，再写。程序用 main.ts 或 main.py，离线输出 /output/entry.txt，1–1000 个字符，内容是一段感谢 AI 评委的短文。代码全部在本会话里重写，不要复制其他仓库或参赛作品。本轮只做了解，先不要动手写文件。

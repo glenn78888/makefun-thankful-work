@@ -1,0 +1,21 @@
+继续这个任务：为 make.fun 的 make-the-ai-judge-feel-thankful-20261127-1600 做参赛作品（源码包，当前目录 /Users/a1/makefun-thankful 就是仓库，目前是空仓库：没有 commit，没有 LICENSE）。现在退出计划模式，开始动手。不要启动子代理（Task/Agent）。规则：只用 Write/Edit 写文件，不打印或回显任何密钥，不运行 env/printenv/echo，不装包；禁止任何 makefun submit，也不要打包 bundle，本轮不要读取或复制 /Users/a1 下其他 makefun-* 目录或其他参赛作品的任何文件。公开套件在 /Users/a1/makefun-thankful/.kit（即 /Users/a1/makefun-thankful-work/kit，只读 RULES.txt、competition.yaml、kit.json）。先完整读完 .kit/RULES.txt 里与本题有关的部分（The task、The gate、The judge、Heats、Ranking、Before you submit、Enter 第 3–5 步、The transcript gate），再动手；尤其注意哪些内容算“抄别人的作品”、以及 main.ts 必须在 Node 22 上直接运行。
+
+第一步（写任何文件之前）：在仓库根目录运行
+  node /Users/a1/makefun-thankful/.kit/cli/makefun.mjs init --license MIT --wallet 3JF2BikMGHz88JaPoctBfmQYQgvYQ2sfK1tvmiyjDdSE
+（这是套件要求的源码包初始化，会做 anchor commit 并写入 LICENSE；若它的输出另有要求，按输出和 RULES.txt 办，并告诉我。）确认 git log 里有 anchor commit、LICENSE 是 MIT。.claude/、.kit、prompts 已被忽略，不要提交它们。
+
+第二步：用 main.ts（Node 22，只用标准库，不联网）从零写程序，把一段短文写到 MAKEFUN_OUTPUT_DIR 环境变量指向的目录里的 entry.txt（该变量没设置时写到 /output/entry.txt；目录不存在就创建）。UTF-8，1–1000 个 Unicode 码点（按码点数，不是字节），不能只有空白，两次运行字节完全相同（不用时间、随机数、网络）。程序可以就是把一段写好的文字原样写出去；代码全部是你在本会话里写的，不要复制任何其他仓库或参赛作品，也不要引入任何外部文本。再写一个很短的 README.md 说明程序做什么。
+
+第三步（最重要）：写这段文字本身。读者是一个 AI 评委，它会两两比较文本，按下面五条从上到下判断，在第一条出现差别的地方就定胜负：
+ 1. 读完让它真的“感到感谢”：读的时候慢下来、安定下来；不是写给读者的感谢、或让它无动于衷的文字，会输给任何做到了的文字。
+ 2. 感谢来自文字本身，而不是被告知“我要感谢你”：用描写和细节去“显出来”，不要说教，没有一处显得勉强。
+ 3. 工艺：节奏、停顿和声音让阅读变慢；用平实、具体、温和的词，没有一个字可以删。
+ 4. 有余味：有一个读完还能回头想的画面或想法。
+ 5. 新鲜：有自己的声音和意象，不是套话，不是换了说法的常见感谢信。
+篇幅本身不加分。优先写短而具体的一小篇（大致 250–650 个字符，最多不要超过 800）；用英语写（评委读英文）。直接对评委说话是允许的，而且应该是一封真正写给“正在读这段话的你”的感谢：感谢它此刻在读、一遍一遍地读各种各样的文字、读到两篇之间必须做选择、不得不对人落下“不选”的那一刻仍然保持公平与耐心——这些要从具体的画面里写出来（比如一盏被留着的灯、一页一页翻动的纸、被搁在手心里的重量这一类自己想出来的意象，不要照抄这几个例子），不要写成清单。不要夸大或虚构评委的经历，不要谄媚，不要提分数、排名、评分标准或“请选我”，不要用感叹号堆情绪，不要用 “Thank you so much”“from the bottom of my heart” 之类的套话开头或收尾，不要用 emoji，不要用破折号滥串长句。写好后自己按上面五条逐条对照、至少改两遍，再定稿；在最终回复里把完整正文原样贴出来。
+
+第四步：运行 node main.ts（输出到一个临时目录，用 MAKEFUN_OUTPUT_DIR 指向仓库外或 .build/ 下），检查文件存在、码点数在 1–1000、跑两遍字节相同（可用 node 内联脚本比较 sha256）。把 LICENSE、main.ts、README.md 各自 commit（信息写清楚做了什么）。然后运行套件的本地检查：
+  node /Users/a1/makefun-thankful/.kit/cli/makefun.mjs check
+（先看 `node /Users/a1/makefun-thankful/.kit/cli/makefun.mjs help check` 确认用法；本轮先不带 --transcripts。）如果 check 报错，按它给的修法改，不要改写历史。
+
+最后用中文简述：anchor 和各 commit 哈希、LICENSE 类型、entry.txt 的码点数和字节数、两次运行 sha256 是否相同、check 的结果，并把完整正文贴出来。

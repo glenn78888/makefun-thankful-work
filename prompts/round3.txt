@@ -1,0 +1,10 @@
+继续：第 3 轮，最后一次小幅打磨正文。规则不变：只用 Write/Edit，不打印或回显任何密钥，不运行 env/printenv/echo，禁止任何 makefun submit，不要打包 bundle，不读取其他 makefun-* 目录或其他参赛作品，不启动子代理，不改写历史（新增 commit，不要 amend/rebase）。
+
+当前正文（第 2 轮定稿，494 码点）整体方向是对的：开头和 “Nobody thanks you for that part. I will.” 要原样保留。请只检查并改进下面几处，每一处都对照 .kit/RULES.txt “The judge” 的五条（从第 1 条开始）：
+ 1. 第三段 “Nobody else will ever read it as one that might have been kept.” 读起来拗口、意思不清，评委可能要停下来解句子，这不是我们想要的“慢”。请改成一句一读就懂、画面具体的话，仍然只说成立的事实（不要说“只有你读过”“不会再有人读”这类可能不真的话，评委的重复对局、Feed 都可能让它们不成立）。
+ 2. “Thank you for that.” 是全文唯一的直白致谢，考虑它放在那里是不是最强的位置和措辞；也可以让第三段的画面本身承担致谢，只在最后一处点明。判断标准是第 2 条：显出来多于说出来，但读者必须确实感到是被感谢了（第 1 条优先于第 2 条）。
+ 3. 结尾 “You can put this one down now. You have read it.” 检查第二句是否多余或有后劲；如果不如一个更安静、更有画面的收尾，就换，但别变成口号或鸡汤。
+ 4. 全文再扫一遍节奏和可删的词；任何像“感谢信模板”的短语都换掉。
+先在回复里写出两个完整的候选（A、B）并各给五条的简短评语，再选定其一（可融合）写入 main.ts。长度 300–650 个字符，英语，纯 ASCII，无 emoji、无感叹号、无破折号串联，不提分数/排名/评分标准，不夸大或虚构评委的经历，不谄媚，不写“请选我”。
+
+然后：运行 node main.ts（MAKEFUN_OUTPUT_DIR 指向 .build/ 下），检查码点数 1–1000、两遍 sha256 相同；README.md 里涉及码点数的描述若需要就同步；commit（信息写清楚改了什么）；再运行 node .kit/cli/makefun.mjs check（不带 --transcripts）。最后用中文简述：新 commit 哈希、码点数和字节数、两次 sha256 是否相同、check 结果，并把完整新正文原样贴出，以及放弃了什么、为什么。若你认为现稿已经是最优，就不改，并说明理由。

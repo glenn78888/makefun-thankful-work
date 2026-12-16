@@ -1,0 +1,4 @@
+# NOT RUN. Requires Glenn's approval + temporary keys in /Users/a1/makefun-cover/secrets/ (rm -P afterwards, ls to confirm).
+source ~/makefun-thankful-work/bin/env.sh
+cd $W && node $MAKEFUN_KIT/cli/makefun.mjs submit --competition $SLUG --source $REPO --commit d77abb6357a46bd896b19633055a7a1e485971f9 --bundle $W/transcripts.tar.gz --title "<title>" --keypair $MAKEFUN_KEYPAIR > logs/submit.log 2>&1
+# provider (minimax) is already recorded in the bundle; do not pass --provider / --prompt-origin to submit.
